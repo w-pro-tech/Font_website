@@ -1,0 +1,149 @@
+/* Fonti — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --surface: #0e0f15; /* Fundo da página, da landing page e da área de conversa. */
+  --surface-raised: #161721; /* Cartões, painel do widget, campos de texto, bolha do assistente. */
+  --surface-sunken: #0a0b10; /* Zonas recuadas: barra lateral do painel, área de upload, hover de botões secundários. */
+  --line: rgba(255, 255, 255, 0.12); /* Divisórias e contornos de cartões. Só decorativo: para contornos de controlos use line-strong. */
+  --line-strong: #6b6d78; /* Contorno de campos e botões secundários (3:1 sobre surface e surface-raised). */
+  --ink: #f4f5f8; /* Texto principal sobre surface, surface-raised e surface-sunken. */
+  --ink-muted: #a3a5b4; /* Texto secundário, legendas, carimbos de hora; legível sobre surface e surface-raised. */
+  --primary: #3f5fe8; /* Azul da marca: botão principal, bolha do utilizador, botão flutuante do widget. */
+  --primary-hover: #3552d4; /* Estado hover/pressionado de elementos primary. */
+  --on-primary: #ffffff; /* Texto e ícones sobre primary e primary-hover. */
+  --primary-soft: #1b2250; /* Fundo de destaque: item selecionado, estado vazio, fundo de secção da landing page. Texto sobre ele: ink ou primary-text. */
+  --primary-text: #9bb0ff; /* Ligações e texto na cor da marca sobre surface, surface-raised ou primary-soft. */
+  --source: #5fd0c9; /* Cor das citações de fonte: texto e ícone do chip de fonte, sobre source-soft. Única cor fora da família azul: reservada a fontes. */
+  --source-soft: #12302f; /* Fundo do chip de fonte e do realce do trecho citado. */
+  --success: #6ee7a8; /* Estado positivo: documento processado, assistente publicado. Texto sobre surface ou success-soft. */
+  --success-soft: #10291e; /* Fundo de badges e avisos de sucesso. */
+  --warning: #f0b24a; /* Atenção: pergunta sem resposta, documento a processar. Texto sobre surface ou warning-soft. */
+  --warning-soft: #33270f; /* Fundo de badges e avisos de atenção; bolha 'sem resposta'. */
+  --danger: #ff8a80; /* Erro e ações destrutivas: falha no upload, apagar documento. Texto sobre surface ou danger-soft. */
+  --danger-soft: #3a1517; /* Fundo de avisos de erro. */
+  --focus: #9bb0ff; /* Anel de foco do teclado (2px, afastado 2px do elemento). */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5); /* Cartões do painel em repouso. */
+  --shadow-widget: 0 16px 48px rgba(0, 0, 0, 0.6); /* Painel do widget aberto sobre o site do cliente e botão flutuante. */
+  --shadow-cta: 0 8px 24px rgba(63, 95, 232, 0.35); /* Só no botão principal do hero da landing page: um brilho azul discreto. */
+}
+[data-theme="light"] {
+  --surface: #f7f8fc;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eef0f6;
+  --line: #e1e4ee;
+  --line-strong: #878ba0;
+  --ink: #0f1117;
+  --ink-muted: #5b5e72;
+  --primary: #3f5fe8;
+  --primary-hover: #3149c4;
+  --on-primary: #ffffff;
+  --primary-soft: #e8ecff;
+  --primary-text: #2f47c0;
+  --source: #0b6b66;
+  --source-soft: #daf3f1;
+  --success: #1c7342;
+  --success-soft: #ddf2e5;
+  --warning: #8f5a00;
+  --warning-soft: #faefd2;
+  --danger: #b3261e;
+  --danger-soft: #fbe3e1;
+  --focus: #3f5fe8;
+  --shadow-sm: 0 1px 2px rgba(18, 19, 26, 0.08);
+  --shadow-widget: 0 12px 32px rgba(18, 19, 26, 0.16);
+  --shadow-cta: 0 6px 16px rgba(63, 95, 232, 0.25);
+}
+:root {
+  --space-1: 4px; /* Espaço entre ícone e texto num chip. */
+  --space-2: 8px; /* Espaço entre mensagens do mesmo autor; padding vertical de chips. */
+  --space-3: 12px; /* Padding interno das bolhas de mensagem; gap entre botões. */
+  --space-4: 16px; /* Padding de cartões e do corpo do widget. */
+  --space-6: 24px; /* Espaço entre secções dentro de um cartão. */
+  --space-8: 32px; /* Margens de página e espaço entre blocos do painel. */
+  --space-16: 64px; /* Espaço vertical entre secções da landing page. */
+  --radius-sm: 6px; /* Chips de fonte e badges. */
+  --radius-md: 8px; /* Botões, campos de texto, cartões. */
+  --radius-lg: 12px; /* Bolhas de mensagem e painel do widget. */
+  --radius-full: 999px; /* Botão flutuante do widget e avatares. */
+  --font-display: Poppins, Inter, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-display: 400 56px/64px var(--font-display); /* Hero da landing page e da página publicada do assistente. Peso leve, tamanho grande. */
+  --text-h1: 400 32px/40px var(--font-display); /* Título de página no painel; títulos de secção da landing page. */
+  --text-h2: 500 22px/28px var(--font-display); /* Títulos de secção e de cartão. */
+  --text-h3: 500 16px/22px var(--font-display); /* Cabeçalho do widget e títulos pequenos. */
+  --text-button: 600 14px/20px var(--font-display); /* Texto dos botões. */
+  --text-body: 400 15px/22px var(--font-sans); /* Texto corrido e mensagens do chat. */
+  --text-body-sm: 400 13px/20px var(--font-sans); /* Descrições, ajudas de campo, metadados. */
+  --text-label: 500 13px/16px var(--font-sans); /* Rótulos de campos e chips. */
+  --text-caption: 500 12px/16px var(--font-sans); /* Chips de fonte, carimbos de hora, badges. */
+  --text-code: 400 13px/20px var(--font-mono); /* Snippet de incorporação do widget e IDs técnicos. */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 64px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

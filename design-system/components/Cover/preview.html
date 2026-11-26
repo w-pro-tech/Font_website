@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Fonti</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .brand { fill:var(--primary); }
+  .tint { fill:var(--primary-soft); }
+  .deep { fill:var(--ink); }
+  .src { fill:var(--source); }
+  .srcsoft { fill:var(--source-soft); }
+  .blk { rx:var(--radius-lg); }
+  .chip { rx:var(--radius-sm); }
+  .line { fill:var(--primary-text); rx:4px; }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:112px; line-height:.92; font-weight:500; letter-spacing:-.03em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      primary 144×232 slab bled off the top (the brand blue) · primary-soft 208×168 (the answer bubble, deep navy in dark) · ink 112×120 bleeding off the right (white in dark, near-black in light) · source 64×24 and one source chip (the only non-blue colour, kept small) — about a third of 960×288
+  arrangement one tall primary slab with satellites; bottoms on one line at 216, space-4 gutters
+  pattern     literal motif, a message with its citation: four primary-text line pills inside the tint, closed by a source chip — "a fonte é a marca"
+  scales      gutters space-4; line pitch space-6; pill height space-2; corners radius-lg on blocks, radius-sm on chips
+-->
+<rect class="brand blk" x="16" y="-16" width="144" height="232" rx="12"/>
+<rect class="src chip" x="16" y="232" width="64" height="24" rx="6"/>
+<rect class="tint blk" x="176" y="48" width="208" height="168" rx="12"/>
+<rect class="line" x="200" y="72" width="160" height="8" rx="4"/>
+<rect class="line" x="200" y="96" width="128" height="8" rx="4"/>
+<rect class="line" x="200" y="120" width="152" height="8" rx="4"/>
+<rect class="line" x="200" y="144" width="96" height="8" rx="4"/>
+<rect class="srcsoft chip" x="200" y="172" width="96" height="24" rx="6"/>
+<rect class="src chip" x="208" y="180" width="72" height="8" rx="4"/>
+<rect class="deep blk" x="400" y="96" width="112" height="120" rx="12"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Fonti</h1>
+<p class="tag">Os seus documentos, a responder 24/7 — sempre com a fonte.</p>
+</div>
+</div>
+</body>
+</html>

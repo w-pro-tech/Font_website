@@ -1,0 +1,19 @@
+<!-- @dsCard group="Widget" height=620 subtitle="Escuro e claro" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ChatWidget — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var F = window.Fonti, h = React.createElement;
+  function both(make, cls) { return h('div', { className: 'ft-themes' }, ['dark', 'light'].map(function (t) { return h('div', { key: t, 'data-theme': t, className: 'ft-theme' }, h('p', { className: 'ft-theme-label' }, t === 'dark' ? 'Escuro' : 'Claro'), h('div', { className: cls }, make())); })); }
+  ReactDOM.createRoot(document.getElementById('root')).render(both(function () { return h(F.ChatWidget, {
+    title: 'Hotel Atlântico',
+    messages: [
+      { role: 'assistant', text: 'Olá. Sou o assistente do Hotel Atlântico. Em que posso ajudar?' },
+      { role: 'user', text: 'Quanto custa um quarto duplo em agosto?' },
+      { role: 'assistant', text: 'Em agosto, o quarto duplo custa 9 500 ECV por noite, com pequeno-almoço incluído.', sources: [{ document: 'Preçário 2027.pdf', page: 2 }] }
+    ] }); }, ''));
+</script>
+</body>
+</html>

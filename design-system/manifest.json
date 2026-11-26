@@ -1,0 +1,56 @@
+{
+  "manifestVersion": 3,
+  "name": "Fonti",
+  "namespace": "Fonti",
+  "files": [
+    "components/Button/README.md",
+    "components/ChatMessage/README.md",
+    "components/ChatWidget/README.md",
+    "components/Input/README.md",
+    "components/SourceChip/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Ações",
+      "summary": "Botão de ação, com quatro variantes e dois tamanhos."
+    },
+    {
+      "name": "Input",
+      "group": "Formulários",
+      "summary": "Campo de texto com rótulo, ajuda e erro, usado no painel e na caixa de mensagem do widget."
+    },
+    {
+      "name": "SourceChip",
+      "group": "Conversa",
+      "summary": "A citação que diz de que documento e página veio uma resposta — o elemento mais característico do Fonti."
+    },
+    {
+      "name": "ChatMessage",
+      "group": "Conversa",
+      "summary": "Uma mensagem da conversa: do utilizador (direita, primary) ou do assistente (esquerda, surface-raised com contorno line)."
+    },
+    {
+      "name": "ChatWidget",
+      "group": "Widget",
+      "summary": "O widget completo do MVP: o painel que abre no site do cliente, com cabeçalho, conversa e caixa de mensagem."
+    }
+  ],
+  "assetGroups": []
+}

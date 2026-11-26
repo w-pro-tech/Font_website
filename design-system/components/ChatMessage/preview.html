@@ -1,0 +1,17 @@
+<!-- @dsCard group="Conversa" height=360 subtitle="Escuro e claro" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ChatMessage — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var F = window.Fonti, h = React.createElement;
+  function both(make, cls) { return h('div', { className: 'ft-themes' }, ['dark', 'light'].map(function (t) { return h('div', { key: t, 'data-theme': t, className: 'ft-theme' }, h('p', { className: 'ft-theme-label' }, t === 'dark' ? 'Escuro' : 'Claro'), h('div', { className: cls }, make())); })); }
+  ReactDOM.createRoot(document.getElementById('root')).render(both(function () { return h(React.Fragment, null,
+    h(F.ChatMessage, { role: 'user' }, 'A que horas é o check-in?'),
+    h(F.ChatMessage, { role: 'assistant', sources: [{ document: 'Regulamento Interno.pdf', page: 4 }] }, 'O check-in começa às 14h e o check-out é até às 11h.'),
+    h(F.ChatMessage, { role: 'user' }, 'Aceitam animais de estimação?'),
+    h(F.ChatMessage, { role: 'assistant', status: 'unanswered' }, 'Não encontrei esta informação nos documentos. Posso passar a sua pergunta à equipa.')); }, 'ft-stack'));
+</script>
+</body>
+</html>

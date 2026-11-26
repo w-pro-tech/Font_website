@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Os tipos de letra vêm do next/font (auto-alojados); estes valores sobrepõem os de tokens.css. */
+:root {
+  --font-display: var(--font-poppins), Poppins, Inter, system-ui, sans-serif;
+  --font-sans: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Cores do design system como utilitários Tailwind (bg-surface, text-ink…).
+   Raios, sombras e fontes não se repetem aqui: tokens.css já define --radius-*, --shadow-* e --font-*
+   com os mesmos nomes que o Tailwind usa, por isso rounded-md, etc., seguem os tokens. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-source: var(--source);
+  --color-source-soft: var(--source-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus: var(--focus);
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+html[data-theme="light"] { color-scheme: light; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Escala tipográfica com o hero mais pequeno em ecrãs estreitos. */
+.display { letter-spacing: -0.01em; }
+@media (max-width: 640px) {
+  .display { font-size: 38px; line-height: 46px; }
+  .h1 { font-size: 26px; line-height: 34px; }
+}
+
+a { color: inherit; }
+:where(a, button, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: 16px; top: -48px; z-index: 100; }
+.skip-link:focus { top: 16px; }
+
+/* ---- Componentes (portados de design-system/components/bundle.css) ---- */
+.ft-icon { flex: none; }
+
+/* Button */
+.ft-btn { display: inline-flex; align-items: center; gap: var(--space-2); font: inherit; font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 20px; border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.ft-btn-md { height: 40px; padding: 0 var(--space-4); }
+.ft-btn-sm { height: 32px; padding: 0 var(--space-3); font-size: 13px; }
+.ft-btn-primary { background: var(--primary); color: var(--on-primary); }
+.ft-btn-cta { box-shadow: var(--shadow-cta); }
+.ft-btn-primary:hover { background: var(--primary-hover); }
+.ft-btn-secondary { background: var(--surface-raised); color: var(--ink); border-color: var(--line-strong); }
+.ft-btn-secondary:hover { background: var(--surface-sunken); }
+.ft-btn-ghost { background: none; color: var(--primary-text); }
+.ft-btn-ghost:hover { background: var(--primary-soft); }
+.ft-btn-danger { background: var(--surface-raised); color: var(--danger); border-color: var(--danger); }
+.ft-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ft-btn:focus-visible, .ft-input:focus-visible, .ft-source:focus-visible, .ft-icon-btn:focus-visible, .ft-send:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Input */
+.ft-field { display: flex; flex-direction: column; gap: 6px; min-width: 240px; }
+.ft-label { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ink); }
+.ft-input { font: inherit; font-size: 15px; height: 40px; box-sizing: border-box; padding: 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); width: 100%; }
+.ft-input::placeholder { color: var(--ink-muted); }
+.ft-input-error { border-color: var(--danger); }
+.ft-hint { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.ft-hint-error { color: var(--danger); }
+
+/* SourceChip */
+.ft-source { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--source-soft); color: var(--source); font-size: 12px; line-height: 16px; font-weight: 500; text-decoration: none; max-width: 100%; }
+.ft-source span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.ft-source:hover { text-decoration: underline; }
+
+/* ChatMessage */
+.ft-msg { display: flex; }
+.ft-msg-user { justify-content: flex-end; }
+.ft-bubble { max-width: 85%; padding: var(--space-3); border-radius: var(--radius-lg); font-size: 15px; line-height: 22px; }
+.ft-msg-user .ft-bubble { background: var(--primary); color: var(--on-primary); border-bottom-right-radius: var(--radius-sm); }
+.ft-msg-assistant .ft-bubble { background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: var(--radius-sm); }
+.ft-msg-unanswered .ft-bubble { background: var(--warning-soft); border-color: var(--warning-soft); }
+.ft-sources { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
+.ft-handoff { margin-top: var(--space-3); }
+
+/* ChatWidget */
+.ft-widget { width: 360px; max-width: 100%; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-widget); overflow: hidden; }
+.ft-widget-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface-raised); border-bottom: 1px solid var(--line); }
+.ft-avatar { width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 14px; flex: none; }
+.ft-widget-titles { flex: 1; min-width: 0; }
+.ft-widget-title { margin: 0; font-family: var(--font-display); font-size: 16px; line-height: 22px; font-weight: 500; }
+.ft-widget-sub { margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.ft-icon-btn { border: 0; background: none; color: var(--ink-muted); width: 32px; height: 32px; border-radius: var(--radius-md); display: grid; place-items: center; cursor: pointer; }
+.ft-icon-btn:hover { background: var(--surface-sunken); color: var(--ink); }
+.ft-widget-body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); min-height: 200px; }
+.ft-widget-compose { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); background: var(--surface-raised); }
+.ft-send { flex: none; width: 40px; height: 40px; border: 0; border-radius: var(--radius-md); background: var(--primary); color: var(--on-primary); display: grid; place-items: center; cursor: pointer; }
+.ft-send:hover { background: var(--primary-hover); }
+.ft-widget-foot { margin: 0; padding: 0 var(--space-4) var(--space-2); background: var(--surface-raised); font-size: 12px; line-height: 16px; color: var(--ink-muted); text-align: center; }
+
+@media (max-width: 480px) { .ft-widget { width: 100%; } }
+.ft-widget-body { overflow-y: auto; }
+.ft-msg-unanswered .ft-bubble { border-color: var(--warning-soft); }
+.ft-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+.ft-typing span { width: 6px; height: 6px; border-radius: 999px; background: var(--ink-muted); animation: ft-blink 1.2s infinite ease-in-out; }
+.ft-typing span:nth-child(2) { animation-delay: .15s; }
+.ft-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes ft-blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ft-typing span { animation: none; } }
+.ft-fab { width: 56px; height: 56px; border: 0; border-radius: var(--radius-full); background: var(--primary); color: var(--on-primary); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-widget); }
+.ft-fab:hover { background: var(--primary-hover); }

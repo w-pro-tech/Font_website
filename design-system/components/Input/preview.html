@@ -1,0 +1,15 @@
+<!-- @dsCard group="Formulários" height=260 subtitle="Escuro e claro" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Input — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var F = window.Fonti, h = React.createElement;
+  function both(make, cls) { return h('div', { className: 'ft-themes' }, ['dark', 'light'].map(function (t) { return h('div', { key: t, 'data-theme': t, className: 'ft-theme' }, h('p', { className: 'ft-theme-label' }, t === 'dark' ? 'Escuro' : 'Claro'), h('div', { className: cls }, make())); })); }
+  ReactDOM.createRoot(document.getElementById('root')).render(both(function () { return h(React.Fragment, null,
+    h(F.Input, { label: 'Nome do assistente', defaultValue: 'Hotel Atlântico', hint: 'Aparece no cabeçalho do widget.' }),
+    h(F.Input, { label: 'Email de contacto', defaultValue: 'reservas@', error: 'Indique um email completo, por exemplo reservas@hotel.cv.' })); }, 'ft-stack'));
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Ações" height=220 subtitle="Escuro e claro" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Button — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var F = window.Fonti, h = React.createElement;
+  function both(make, cls) { return h('div', { className: 'ft-themes' }, ['dark', 'light'].map(function (t) { return h('div', { key: t, 'data-theme': t, className: 'ft-theme' }, h('p', { className: 'ft-theme-label' }, t === 'dark' ? 'Escuro' : 'Claro'), h('div', { className: cls }, make())); })); }
+  ReactDOM.createRoot(document.getElementById('root')).render(both(function () { return h(React.Fragment, null,
+    h(F.Button, { variant: 'primary', className: 'ft-btn-cta' }, 'Criar o meu assistente'),
+    h(F.Button, { variant: 'primary' }, 'Publicar assistente'),
+    h(F.Button, null, 'Pré-visualizar'),
+    h(F.Button, { variant: 'ghost' }, 'Copiar código'),
+    h(F.Button, { variant: 'danger' }, 'Apagar documento'),
+    h(F.Button, { size: 'sm' }, 'Falar com a equipa')); }, 'ft-row'));
+</script>
+</body>
+</html>
